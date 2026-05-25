@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión de Biblioteca</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="app-header">
+      <h1 id="app-title">Biblioteca — Panel del bibliotecario</h1>
+    </header>
+
+    <div id="system-alert" class="alert alert-hidden" role="alert" data-testid="system-alert"></div>
+
+    <nav id="main-nav">
+      <button type="button" id="nav-books" class="nav-btn active" data-section="books">Libros</button>
+      <button type="button" id="nav-members" class="nav-btn" data-section="members">Miembros</button>
+      <button type="button" id="nav-loans" class="nav-btn" data-section="loans">Préstamos</button>
+      <button type="button" id="nav-returns" class="nav-btn" data-section="returns">Devoluciones</button>
+    </nav>
+
+    <main id="main-content">
+      <section id="section-books" class="panel active">
+        <h2>Gestión de Libros</h2>
+        <div class="toolbar">
+          <input type="search" id="input-book-search" placeholder="Buscar por título, autor, ISBN..." />
+          <button type="button" id="btn-book-search">Buscar</button>
+          <button type="button" id="btn-book-clear-search">Ver todos</button>
+        </div>
+        <form id="form-book" novalidate>
+          <input type="hidden" id="input-book-id" />
+          <div class="field"><label for="input-book-title">Título</label><input type="text" id="input-book-title" required /></div>
+          <div class="field"><label for="input-book-author">Autor</label><input type="text" id="input-book-author" required /></div>
+          <div class="field"><label for="input-book-isbn">ISBN</label><input type="text" id="input-book-isbn" required /></div>
+          <div class="field"><label for="input-book-category">Categoría</label><input type="text" id="input-book-category" required /></div>
+          <div class="field"><label for="input-book-copies">Ejemplares</label><input type="number" id="input-book-copies" min="1" value="1" required /></div>
+          <button type="submit" id="btn-book-submit">Registrar libro</button>
+          <button type="button" id="btn-book-cancel-edit" class="btn-secondary hidden">Cancelar edición</button>
+        </form>
+        <table id="table-books">
+          <thead><tr><th>ISBN</th><th>Título</th><th>Disponibles</th><th>Acciones</th></tr></thead>
+          <tbody id="table-books-body"></tbody>
+        </table>
+      </section>
+
+      <section id="section-members" class="panel">
+        <h2>Gestión de Miembros</h2>
+        <form id="form-member" novalidate>
+          <input type="hidden" id="input-member-id" />
+          <div class="field"><label for="input-member-name">Nombre</label><input type="text" id="input-member-name" required /></div>
+          <div class="field"><label for="input-member-document">Documento</label><input type="text" id="input-member-document" required /></div>
+          <div class="field"><label for="input-member-email">Correo</label><input type="email" id="input-member-email" required /></div>
+          <div class="field"><label for="input-member-phone">Teléfono</label><input type="tel" id="input-member-phone" required /></div>
+          <div class="field">
+            <label for="input-member-status">Estado</label>
+            <select id="input-member-status"><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+          </div>
+          <button type="submit" id="btn-member-submit">Registrar miembro</button>
+          <button type="button" id="btn-member-cancel-edit" class="btn-secondary hidden">Cancelar edición</button>
+        </form>
+        <table id="table-members">
+          <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="table-members-body"></tbody>
+        </table>
+      </section>
+
+      <section id="section-loans" class="panel">
+        <h2>Registrar Préstamo</h2>
+        <form id="form-loan" novalidate>
+          <div class="field"><label for="select-loan-member">Miembro</label><select id="select-loan-member" required><option value="">— Seleccione —</option></select></div>
+          <div class="field"><label for="select-loan-book">Libro</label><select id="select-loan-book" required><option value="">— Seleccione —</option></select></div>
+          <button type="submit" id="btn-loan-register">Confirmar préstamo</button>
+        </form>
+        <table id="table-loans">
+          <thead><tr><th>ID</th><th>Miembro</th><th>ISBN</th><th>Estado</th><th>Vencimiento</th></tr></thead>
+          <tbody id="table-loans-body"></tbody>
+        </table>
+      </section>
+
+      <section id="section-returns" class="panel">
+        <h2>Registrar Devolución</h2>
+        <form id="form-return" novalidate>
+          <div class="field"><label for="select-return-loan">Préstamo activo</label><select id="select-return-loan" required><option value="">— Seleccione —</option></select></div>
+          <div class="field"><label for="input-return-date">Fecha devolución</label><input type="date" id="input-return-date" /></div>
+          <button type="submit" id="btn-return-register">Confirmar devolución</button>
+        </form>
+        <div id="return-summary" class="summary hidden" data-testid="return-summary"></div>
+        <table id="table-returns-history">
+          <thead><tr><th>ID</th><th>Estado</th><th>Multa</th><th>Retraso</th></tr></thead>
+          <tbody id="table-returns-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

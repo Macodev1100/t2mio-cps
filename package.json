@@ -1,0 +1,39 @@
+{
+  "name": "biblioteca",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión de Biblioteca",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "pretest:e2e": "node scripts/install-chromedriver.js",
+    "test:e2e": "wdio run ./e2e/wdio.conf.js",
+    "test:e2e:headless": "cross-env HEADLESS=true npm run test:e2e"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.13.10",
+    "@types/uuid": "^10.0.0",
+    "@wdio/cli": "^8.46.0",
+    "@wdio/globals": "^8.46.0",
+    "@wdio/junit-reporter": "^9.27.1",
+    "@wdio/local-runner": "^8.46.0",
+    "@wdio/mocha-framework": "^8.46.0",
+    "@wdio/spec-reporter": "^8.43.0",
+    "chromedriver": "^131.0.5",
+    "cross-env": "^7.0.3",
+    "jest": "^29.7.0",
+    "jest-junit": "^17.0.0",
+    "ts-jest": "^29.2.6",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.8.2",
+    "webdriverio": "^8.46.0"
+  }
+}

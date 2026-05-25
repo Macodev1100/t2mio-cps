@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+test-results/
+*.log
+.env
+e2e/drivers/
+node_modules/chromedriver/lib/chromedriver/_extract/
+node_modules/chromedriver/lib/chromedriver/*.zip
